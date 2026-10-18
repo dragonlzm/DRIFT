@@ -38,6 +38,8 @@
     </script>
     <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
 
+    <script src="assets/javascripts/section-navigation.js" defer></script>
+
     <style>
         :root {
             --drift-ink: #14191f;
@@ -237,18 +239,13 @@
             margin-bottom: 14px;
         }
 
-        #performance-results {
-            padding-left: 6vw;
-            padding-right: 6vw;
-        }
-
         .result-table-block {
             background: #ffffff;
             border: 1px solid var(--drift-line);
             border-radius: 8px;
-            margin: 18px auto;
+            margin: 0 auto 24px;
             overflow: hidden;
-            width: 80%;
+            width: 100%;
         }
 
         .result-table-header {
@@ -278,16 +275,16 @@
         .result-table {
             border-collapse: collapse;
             table-layout: fixed;
-            width: var(--table-width, 100%);
+            width: 100%;
             margin: 0 auto;
         }
 
         #vla .result-table {
-            --table-width: min(1180px, 90%);
+            min-width: 1000px;
         }
 
         #tvg .result-table {
-            --table-width: min(1240px, 90%);
+            min-width: 1020px;
         }
 
         .result-table.compact {
@@ -295,21 +292,21 @@
         }
 
         #spatial-grounding .result-table {
-            --table-width: min(760px, 90%);
+            min-width: 580px;
         }
 
         #fastwam .result-table {
-            --table-width: min(720px, 90%);
+            min-width: 640px;
         }
 
         .result-table th,
         .result-table td {
             border-bottom: 1px solid rgba(217, 224, 230, 0.86);
             color: var(--drift-ink);
-            font-size: 0.72rem;
-            line-height: 1.35;
-            overflow-wrap: anywhere;
-            padding: 7px 6px;
+            font-size: 0.8rem;
+            line-height: 1.5;
+            overflow-wrap: normal;
+            padding: 12px 14px;
             text-align: left;
             vertical-align: middle;
         }
@@ -324,6 +321,7 @@
         .result-table td.num,
         .result-table th.num {
             text-align: right;
+            font-variant-numeric: tabular-nums;
             white-space: nowrap;
         }
 
@@ -335,31 +333,6 @@
         .result-table th:last-child,
         .result-table td:last-child {
             padding-right: 22px;
-        }
-
-        #vla .result-table th:nth-child(1),
-        #vla .result-table td:nth-child(1) {
-            width: 13%;
-        }
-
-        #vla .result-table th:nth-child(2),
-        #vla .result-table td:nth-child(2) {
-            width: 16%;
-        }
-
-        #vla .result-table th:nth-child(3),
-        #vla .result-table td:nth-child(3) {
-            width: 15%;
-        }
-
-        #tvg .result-table th:first-child,
-        #tvg .result-table td:first-child {
-            width: 15%;
-        }
-
-        #tvg .result-table th:nth-child(2),
-        #tvg .result-table td:nth-child(2) {
-            width: 8%;
         }
 
         #spatial-grounding .result-table th:first-child,
@@ -377,19 +350,19 @@
         }
 
         .result-table .drift-row td {
-            background: #eaf4ff;
+            background: #eaf2fa;
         }
 
         .result-table .reference-row td {
-            background: #edfbd6;
+            background: #edf5e5;
         }
 
         .result-table .blue-row td {
-            background: #eaf4ff;
+            background: #eaf2fa;
         }
 
         .result-table .green-row td {
-            background: #edfbd6;
+            background: #edf5e5;
         }
 
         .result-table .plain-row td {
@@ -539,10 +512,222 @@
                 transform: rotate(90deg);
             }
         }
+/* Native disclosure keeps the outline usable even without JavaScript. */
+.section-navigation {
+  position: fixed;
+  z-index: 5;
+  top: 50%;
+  right: 16px;
+  transform: translateY(-50%);
+  max-width: calc(100vw - 32px);
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
+  border: 1px solid var(--drift-line);
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 6px 24px #14191f14;
+  font-family: "Poppins", sans-serif;
+}
+.section-navigation[open] { width: 208px; }
+.section-navigation summary {
+  padding: 12px 16px;
+  border-radius: 9px;
+  background: var(--drift-panel);
+  color: var(--drift-blue);
+  font-size: .85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.section-navigation summary:focus-visible {
+  outline: 3px solid var(--drift-blue);
+  outline-offset: 4px;
+}
+.section-navigation nav { padding: 16px 10px 10px; }
+.section-navigation nav > p {
+  padding: 0 10px 8px;
+  color: var(--drift-muted);
+  font-size: .75rem;
+  font-weight: 600;
+}
+.section-navigation ol {
+  list-style: none;
+  max-height: calc(100vh - 150px);
+  max-height: calc(100dvh - 150px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px;
+}
+.section-navigation a {
+  display: block;
+  padding: 10px 8px;
+  border-left: 3px solid transparent;
+  border-radius: 4px;
+  color: var(--drift-muted);
+  font-size: .78rem;
+  line-height: 1.5;
+  text-decoration: none;
+}
+.section-navigation a:hover,
+.section-navigation a[aria-current="location"] {
+  background: var(--drift-panel);
+  color: var(--drift-blue);
+}
+.section-navigation a[aria-current="location"] {
+  border-left-color: var(--drift-blue);
+  font-weight: 600;
+}
+.section-navigation a:focus-visible { outline-offset: 0; }
+@media (min-width: 1680px) {
+  .section-navigation[data-enhanced] summary { display: none; }
+  .section-navigation[data-enhanced] ol {
+    max-height: calc(100vh - 100px);
+    max-height: calc(100dvh - 100px);
+  }
+}
+@media print {
+  .section-navigation { display: none; }
+}
+a:focus-visible, [tabindex]:focus-visible {
+  outline: 3px solid var(--drift-blue);
+  outline-offset: 4px;
+}
+a { text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { color: var(--drift-blue); }
+strong { font-weight: 600; }
+sup { font-size: .7em; vertical-align: super; line-height: 0; top: 0; }
+.sr-only, .skip-link:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip-link:focus { position: fixed; top: 12px; left: 12px; z-index: 10; background: white; padding: 12px; }
+
+        /* Consistent reading widths and spacing across screen sizes. */
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        main { min-width: 0; }
+        main > [id], .result-table-block { scroll-margin-top: 28px; }
+        div.container.blog.main { padding: 40px max(24px, calc((100% - 820px) / 2)); }
+        div.container.blog.large { padding: 40px max(24px, calc((100% - 1080px) / 2)); }
+        div.container.blog.extra-large { padding: 36px max(24px, calc((100% - 1180px) / 2)); }
+        div.container.blog.first { margin-top: 0; padding-top: 52px; }
+        div.container.blog.gray { background: var(--drift-panel); }
+        div.container.blog.gray-linear { background: linear-gradient(180deg, var(--drift-panel), #fff); }
+        main h2 { color: var(--drift-ink); font-size: 1.7rem; font-weight: 600; line-height: 1.3; padding: 0 0 18px; }
+        main h3 { padding: 0; line-height: 1.5; }
+        div.container.blog p.text { font-size: 1.1rem; line-height: 1.8; padding: 8px 0; }
+        #method > h2, #method > .lead { max-width: 820px; margin-inline: auto; }
+        #performance, #qualitative { padding-bottom: 24px; }
+        div.container.blog img { padding: 0; height: auto; }
+
+        div.container.blog#first-content {
+            padding: 60px max(24px, calc((100% - 1100px) / 2));
+            background: linear-gradient(120deg, #edf4f7, #f4f7f5);
+            border-bottom: 1px solid var(--drift-line);
+        }
+        div.container.blog#first-content div.blog-title {
+            grid-template-columns: 1.35fr 0.85fr;
+            align-items: center;
+            gap: 60px;
+        }
+        div.container.blog#first-content div.blog-title .blog-intro { display: block; padding: 0; min-width: 0; }
+        div.container.blog#first-content div.blog-title .blog-cover { padding: 0; min-width: 0; justify-content: center; }
+        div.container.blog#first-content div.blog-title .blog-cover img.foreground {
+            max-width: 340px;
+            border-radius: 12px;
+            box-shadow: 0 14px 40px rgba(20, 25, 31, 0.09);
+        }
+        div.container.blog#first-content .eyebrow { font-size: .72rem; letter-spacing: .04em; padding: 0 0 14px; margin: 0; }
+        div.container.blog#first-content h1.title { font-size: clamp(1.8rem, 2.7vw, 2.4rem); line-height: 1.22; font-weight: 500; padding: 0 0 22px; }
+        div.container.blog#first-content div.blog-title .blog-intro p.author { font-size: .88rem; line-height: 1.7; font-style: normal; padding: 0 0 8px; }
+        div.container.blog#first-content .author-note { font-size: .76rem; padding: 0 0 18px; margin: 0; }
+        div.container.blog#first-content div.blog-title .blog-intro p.abstract { font-size: .94rem; line-height: 1.75; padding: 0; color: #47545e; }
+        .resource-row { margin-top: 24px; }
+        .resource-row .button { font-size: .7rem; letter-spacing: .02em; padding: 12px 16px; background: #fff; border: 1px solid var(--drift-line); border-radius: 7px; }
+        .resource-row .button:not(.pending):hover { color: var(--drift-blue); border-color: var(--drift-blue); opacity: 1; }
+        .resource-row .pending { color: var(--drift-muted); background: transparent; }
+        .stat-card, .resource-card, .method-step { min-width: 0; border-radius: 10px; }
+        .stat-card h3, .resource-card h3 { font-size: 1rem; }
+        .stat-card p, .method-step p { line-height: 1.7; }
+        .resource-card p { font-size: .85rem; line-height: 1.65; }
+        .resource-card a { font-size: inherit; line-height: inherit; color: var(--drift-blue); }
+        .resource-card h3 i, .result-table-header h3 i { margin-right: 6px; }
+        .method-figure { max-width: 440px; margin: 30px auto; }
+        .method-figure figcaption { font-family: 'Poppins', sans-serif; color: var(--drift-muted); font-size: .78rem; line-height: 1.6; margin-top: 12px; text-align: center; }
+        .method-step { min-height: 0; }
+        .method-step h3 { font-size: .95rem; }
+        .flow-arrow { align-self: center; }
+
+        .table-guide { color: var(--drift-muted); font-size: .8rem; line-height: 1.65; margin-bottom: 18px; }
+        .result-table-header { padding: 20px 24px; }
+        .result-table-header p { font-size: .85rem; }
+        .result-table tbody tr:nth-child(n) { border: 0; background: #fff; }
+        .result-table tbody th { background: #fff; font-weight: 400; }
+        .result-table .reference-row > *, .result-table .green-row > * { background: #edf5e5; }
+        .result-table .blue-row > *, .result-table .drift-row > * { background: #eaf2fa; }
+        .result-table .drift-row.green-row > * { background: #edf5e5; }
+        .result-table .drift-row th { font-weight: 600; }
+        .result-table tr:last-child th { border-bottom: 0; }
+        .result-table th:first-child, .result-table td:first-child { padding-left: 24px; }
+        .result-table th:last-child, .result-table td:last-child { padding-right: 24px; }
+        .table-scroll { overscroll-behavior-x: contain; scrollbar-color: #9aadb9 #f0f4f6; }
+        .table-scroll:focus-visible { outline-offset: -3px; }
+        .qualitative-subheading { font-size: 1.2rem; padding-bottom: 8px; }
+        .vla-video-caption h3 { font-size: .9rem; line-height: 1.55; }
+        .vla-video-caption p { font-size: .82rem; line-height: 1.65; }
+        #citation pre { max-width: 100%; margin-top: 4px; }
+        #citation pre code { margin: 0; padding: 22px !important; font-size: .78rem !important; line-height: 1.75; border-color: var(--drift-line); }
+        footer { margin-top: 20px; padding: 28px 0 80px; border-top: 1px solid var(--drift-line); background: #fafcfd; }
+        footer p, footer a { font-size: .8rem; text-align: center; color: var(--drift-muted); }
+
+        @media (min-width: 721px) {
+            .stat-grid, .resource-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            .vla-video-grid, .vtg-visualization-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (max-width: 920px) {
+            div.container.blog#first-content div.blog-title { gap: 32px; grid-template-columns: 1.2fr .8fr; }
+            .method-flow { gap: 12px; }
+            .flow-arrow { min-height: 24px; }
+        }
+        @media (max-width: 1679px) {
+            .section-navigation { top: auto; bottom: 16px; transform: none; }
+        }
+        @media (max-width: 640px) {
+            div.container.blog#first-content { padding-block: 36px; }
+            div.container.blog#first-content div.blog-title { grid-template-columns: 1fr; gap: 32px; }
+            div.container.blog#first-content div.blog-title .blog-cover img.foreground { max-width: 280px; }
+            div.container.blog.main, div.container.blog.large, div.container.blog.extra-large { padding: 30px 20px; }
+            main h2 { font-size: 1.5rem; }
+            .result-table-header { padding: 18px; }
+            .result-table-header h3 { font-size: .95rem; }
+        }
+        @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
     </style>
 </head>
 
 <body>
+    <a class="skip-link" href="#blog-main">Skip to content</a>
+    <details class="section-navigation" open>
+        <summary>Sections</summary>
+        <nav aria-labelledby="section-navigation-title">
+            <p id="section-navigation-title">On this page</p>
+            <ol>
+                <li><a href="#blog-main">Introduction</a></li>
+                <li><a href="#method">Method Overview</a></li>
+                <li><a href="#performance">Performance</a></li>
+                <li><a href="#qualitative">Qualitative Results</a></li>
+                <li><a href="#resources">Resources</a></li>
+                <li><a href="#next">What To Add Next</a></li>
+                <li><a href="#citation">Citation</a></li>
+            </ol>
+        </nav>
+    </details>
+    <main>
     <div class="container blog" id="first-content">
         <div class="blog-title">
             <div class="blog-intro">
@@ -558,24 +743,23 @@
 
                 <div class="info">
                     <div class="resource-row">
-                        <!-- TODO: Replace CODE_URL with the public repository URL. -->
                         <a href="https://github.com/dragonlzm/DRIFT" class="button icon">Code <i class="fa-solid fa-code"></i></a>
-                        <!-- TODO: Replace HUGGINGFACE_URL with the model, dataset, or Space URL. -->
-                        <a href="#" class="button icon pending" aria-disabled="true">Hugging Face <i class="fa-regular fa-face-smile"></i></a>
+                        <!-- Add the Hugging Face release URL when available. -->
+                        <span class="button icon pending" aria-disabled="true">Hugging Face <i class="fa-regular fa-face-smile" aria-hidden="true"></i></span>
                         <a href="https://arxiv.org/abs/2606.05758" class="button icon">arXiv <i class="fa-solid fa-scroll"></i></a>
                     </div>
                 </div>
             </div>
 
             <div class="blog-cover">
-                <img class="foreground" src="assets/figures/home_page_teaser.png" alt="DRIFT project teaser figure">
-                <img class="background" src="assets/figures/home_page_teaser.png" alt="">
+                <img class="foreground" src="assets/figures/home_page_teaser.png" width="1475" height="2039" alt="DRIFT project teaser figure">
+
             </div>
         </div>
     </div>
 
     <div class="container blog main first" id="blog-main">
-        <h1>Introduction</h1>
+        <h2>Introduction</h2>
         <p class="text">
             Many modern vision-language models (VLMs) build on autoregressive decoding of discrete tokens. While text-based output interfaces enable scalable pretraining and strong zero-shot generalization across diverse tasks, they are poorly suited for problems that require precise continuous outputs, such as localizing temporal boundaries of events or generating robotic control actions.
         </p>
@@ -587,7 +771,7 @@
         </p>
     </div>
 
-    <div class="container blog main gray">
+    <div class="container blog large gray">
         <div class="stat-grid">
             <div class="stat-card">
                 <h3>Problem</h3>
@@ -595,7 +779,7 @@
             </div>
             <div class="stat-card">
                 <h3>Core Idea</h3>
-                <p>Leverage the knowledge in the pretrained VLMs and use a light weight module to predict strong prior, then learn a residual flow that refines the coarse prediction into a precise continuous output.</p>
+                <p>Leverage the knowledge in the pretrained VLMs and use a lightweight module to predict strong prior, then learn a residual flow that refines the coarse prediction into a precise continuous output.</p>
             </div>
             <div class="stat-card">
                 <h3>Scope</h3>
@@ -604,14 +788,15 @@
         </div>
     </div>
 
-    <div class="container blog main">
-        <h1>Method Overview</h1>
+    <div class="container blog large" id="method">
+        <h2>Method Overview</h2>
         <p class="lead">
             DRIFT preserves the knowledge and transfer behavior of pretrained vision-language backbones while adding a compact continuous decoder. The base predictor gives the adapter a useful starting point; the residual flow focuses its capacity on the remaining correction.
         </p>
 
         <figure class="method-figure">
-            <img src="assets/figures/home_page_method.png" alt="Overview of the DRIFT residual flow adapter method">
+            <a href="assets/figures/home_page_method.png" target="_blank" rel="noopener" aria-label="View the full-size DRIFT method overview"><img src="assets/figures/home_page_method.png" width="1035" height="1237" alt="Overview of the DRIFT residual flow adapter method" loading="lazy" decoding="async"></a>
+            <figcaption>From a coarse prediction to a precise continuous output. Select the figure to view it at full size.</figcaption>
         </figure>
 
         <div class="method-flow">
@@ -622,7 +807,7 @@
             <div class="flow-arrow"><i class="fa-solid fa-arrow-right"></i></div>
             <div class="method-step">
                 <h3>2. Base Predictor</h3>
-                <p>A base predictor estimates the continuous target base on the information in the special tokens, creating a strong prior close to the final answer.</p>
+                <p>A base predictor estimates the continuous target based on the information in the special tokens, creating a strong prior close to the final answer.</p>
             </div>
             <div class="flow-arrow"><i class="fa-solid fa-arrow-right"></i></div>
             <div class="method-step">
@@ -632,31 +817,32 @@
         </div>
     </div>
 
-    <div class="container blog main">
-        <h1>Performance</h1>
+    <div class="container blog main" id="performance">
+        <h2>Performance</h2>
         <p class="text performance-lead">
             DRIFT consistently improves continuous decoding across action generation, temporal localization, spatial grounding, and world-action modeling.
         </p>
     </div>
 
     <div class="container blog extra-large gray" id="performance-results">
+        <p class="table-guide">Higher is better across all benchmarks. <strong>Bold</strong> marks the best score in each column. Scroll tables horizontally on smaller screens.</p>
         <div class="result-table-block" id="vla">
             <div class="result-table-header">
                 <h3><i class="fa-solid fa-robot"></i> Vision-Language-Action</h3>
                 <p>Action success rates on Libero and Simpler. Higher is better.</p>
             </div>
-            <div class="table-scroll">
+            <div class="table-scroll" role="region" tabindex="0" aria-label="Vision-Language-Action benchmark results; scroll horizontally to view all columns">
                 <table class="result-table" aria-label="Vision-Language-Action benchmark results">
                     <colgroup>
-                        <col style="width: 13%;">
-                        <col style="width: 16%;">
                         <col style="width: 15%;">
-                        <col style="width: 9%;">
-                        <col style="width: 9%;">
-                        <col style="width: 9%;">
-                        <col style="width: 9%;">
-                        <col style="width: 9%;">
-                        <col style="width: 11%;">
+                        <col style="width: 20%;">
+                        <col style="width: 19%;">
+                        <col style="width: 7.5%;">
+                        <col style="width: 7.5%;">
+                        <col style="width: 7.5%;">
+                        <col style="width: 7.5%;">
+                        <col style="width: 7.5%;">
+                        <col style="width: 8.5%;">
                     </colgroup>
                     <thead>
                         <tr>
@@ -676,7 +862,7 @@
                     </thead>
                     <tbody>
                         <tr class="reference-row">
-                            <td>OpenVLA* [20]</td>
+                            <th scope="row">OpenVLA* [20]</th>
                             <td>Prismatic-7B [17]</td>
                             <td>Tokenizer</td>
                             <td class="num">83.1</td>
@@ -687,7 +873,7 @@
                             <td class="num">7.7</td>
                         </tr>
                         <tr class="blue-row">
-                            <td>VLM4VLA [69]</td>
+                            <th scope="row">VLM4VLA [69]</th>
                             <td>Qwen3-VL-2B [2]</td>
                             <td>MLP</td>
                             <td class="num">N/A</td>
@@ -698,7 +884,7 @@
                             <td class="num">49.0</td>
                         </tr>
                         <tr class="plain-row">
-                            <td>InternVLA [7]</td>
+                            <th scope="row">InternVLA [7]</th>
                             <td>Qwen2.5-VL-3B [3]</td>
                             <td>Diffusion</td>
                             <td class="num">98.0</td>
@@ -709,7 +895,7 @@
                             <td class="num">54.2</td>
                         </tr>
                         <tr class="drift-row green-row">
-                            <td>DRIFT</td>
+                            <th scope="row">DRIFT</th>
                             <td>OpenVLA-7B [20]</td>
                             <td>DRIFT-Tokenizer</td>
                             <td class="num">87.0</td>
@@ -720,7 +906,7 @@
                             <td class="num">13.5</td>
                         </tr>
                         <tr class="drift-row">
-                            <td>DRIFT</td>
+                            <th scope="row">DRIFT</th>
                             <td>Qwen3-VL-2B [2]</td>
                             <td>DRIFT-MLP</td>
                             <td class="num best">98.8</td>
@@ -740,7 +926,7 @@
                 <h3><i class="fa-solid fa-video"></i> Temporal Video Grounding</h3>
                 <p>Zero-shot generalization on Charades-STA and ActivityNet-Captions. Higher is better.</p>
             </div>
-            <div class="table-scroll">
+            <div class="table-scroll" role="region" tabindex="0" aria-label="Temporal Video Grounding benchmark results; scroll horizontally to view all columns">
                 <table class="result-table" aria-label="Temporal Video Grounding benchmark results">
                     <colgroup>
                         <col style="width: 15%;">
@@ -774,7 +960,7 @@
                     </thead>
                     <tbody>
                         <tr class="plain-row">
-                            <td>LT-ZVG [19]</td>
+                            <th scope="row">LT-ZVG [19]</th>
                             <td class="num">-</td>
                             <td class="num">52.9</td>
                             <td class="num">37.2</td>
@@ -786,7 +972,7 @@
                             <td class="num">31.8</td>
                         </tr>
                         <tr class="plain-row">
-                            <td>ED-VTG [44]</td>
+                            <th scope="row">ED-VTG [44]</th>
                             <td class="num">136K</td>
                             <td class="num">59.5</td>
                             <td class="num">39.3</td>
@@ -798,7 +984,7 @@
                             <td class="num">35.2</td>
                         </tr>
                         <tr class="plain-row">
-                            <td>ET-Chat [32]</td>
+                            <th scope="row">ET-Chat [32]</th>
                             <td class="num">164K</td>
                             <td class="num">65.7</td>
                             <td class="num best">45.9</td>
@@ -810,7 +996,7 @@
                             <td class="num">18.9</td>
                         </tr>
                         <tr class="drift-row">
-                            <td>DRIFT (ET-Chat)</td>
+                            <th scope="row">DRIFT (ET-Chat)</th>
                             <td class="num">100K</td>
                             <td class="num best">67.2</td>
                             <td class="num">44.8</td>
@@ -831,7 +1017,7 @@
                 <h3><i class="fa-solid fa-crosshairs"></i> Spatial Grounding</h3>
                 <p>RefCOCO benchmark accuracy with Qwen3-VL-2B. Higher is better.</p>
             </div>
-            <div class="table-scroll">
+            <div class="table-scroll" role="region" tabindex="0" aria-label="Spatial grounding benchmark results; scroll horizontally to view all columns">
                 <table class="result-table compact" aria-label="Spatial grounding benchmark results">
                     <thead>
                         <tr>
@@ -844,14 +1030,14 @@
                     </thead>
                     <tbody>
                         <tr class="plain-row">
-                            <td>Qwen-VL [2]</td>
+                            <th scope="row">Qwen-VL [2]</th>
                             <td class="num">89.6</td>
                             <td class="num">81.8</td>
                             <td class="num">85.5</td>
                             <td class="num">85.6</td>
                         </tr>
                         <tr class="drift-row">
-                            <td>Qwen-VL (w/ DRIFT)</td>
+                            <th scope="row">Qwen-VL (w/ DRIFT)</th>
                             <td class="num best">91.7</td>
                             <td class="num best">85.8</td>
                             <td class="num best">87.9</td>
@@ -867,7 +1053,7 @@
                 <h3><i class="fa-solid fa-gauge-high"></i> World Action Models</h3>
                 <p>Libero benchmark results for FastWAM with and without DRIFT. Higher is better.</p>
             </div>
-            <div class="table-scroll">
+            <div class="table-scroll" role="region" tabindex="0" aria-label="World Action Model benchmark results; scroll horizontally to view all columns">
                 <table class="result-table compact" aria-label="World Action Model benchmark results">
                     <thead>
                         <tr>
@@ -881,7 +1067,7 @@
                     </thead>
                     <tbody>
                         <tr class="plain-row">
-                            <td>FastWAM [65]</td>
+                            <th scope="row">FastWAM [65]</th>
                             <td class="num">97.6</td>
                             <td class="num best">99.4</td>
                             <td class="num">95.6</td>
@@ -889,7 +1075,7 @@
                             <td class="num">96.9</td>
                         </tr>
                         <tr class="drift-row">
-                            <td>FastWAM (w/ DRIFT)</td>
+                            <th scope="row">FastWAM (w/ DRIFT)</th>
                             <td class="num best">99.2</td>
                             <td class="num">99.0</td>
                             <td class="num best">98.2</td>
@@ -902,8 +1088,8 @@
         </div>
     </div>
 
-    <div class="container blog main">
-        <h1>Qualitative Results</h1>
+    <div class="container blog main" id="qualitative">
+        <h2>Qualitative Results</h2>
         <p class="text">
             Visual examples for action rollouts and temporal grounding, showing how residual flow refinement improves continuous outputs.
         </p>
@@ -921,7 +1107,7 @@
                 </video>
                 <figcaption class="vla-video-caption">
                     <h3>Put both the alphabet soup and the tomato sauce in the basket.</h3>
-                    <p>DRIFT predicts a more accurate action to avoid knock down other boxes on the table.</p>
+                    <p>DRIFT predicts a more accurate action to avoid knocking down other boxes on the table.</p>
                 </figcaption>
             </figure>
             <figure class="vla-video-card">
@@ -930,7 +1116,7 @@
                 </video>
                 <figcaption class="vla-video-caption">
                     <h3>Turn on the stove and put the moka pot on it.</h3>
-                    <p>DRIFT has higher success rate in picking up the moka pot.</p>
+                    <p>DRIFT has a higher success rate in picking up the moka pot.</p>
                 </figcaption>
             </figure>
             <figure class="vla-video-card">
@@ -939,7 +1125,7 @@
                 </video>
                 <figcaption class="vla-video-caption">
                     <h3>Put the white mug on the plate and place the chocolate pudding to the right of the plate.</h3>
-                    <p>DRIFT place the cup on the plate precisely by iterative refine the action.</p>
+                    <p>DRIFT places the cup on the plate precisely by iteratively refining the action.</p>
                 </figcaption>
             </figure>
             <figure class="vla-video-card">
@@ -948,7 +1134,7 @@
                 </video>
                 <figcaption class="vla-video-caption">
                     <h3>Put both moka pots on the stove.</h3>
-                    <p>Shared failure case in picking up the moka pot, which require deeper physical understanding of the object.</p>
+                    <p>Shared failure case in picking up the moka pot, which requires deeper physical understanding of the object.</p>
                 </figcaption>
             </figure>
         </div>
@@ -961,42 +1147,38 @@
         </p>
         <div class="vtg-visualization-grid">
             <figure class="vtg-visualization-card">
-                <img src="assets/figures/vtg_visualization1.png" alt="Temporal video grounding visualization example 1">
+                <img src="assets/figures/vtg_visualization1.png" width="2085" height="902" alt="Temporal video grounding visualization example 1" loading="lazy" decoding="async">
                 <figcaption class="vla-video-caption">
                     <h3>Localize the video moment according to the query 'a person reads a book'. </h3>
                     <p>DRIFT predicts a more accurate action boundary by iteratively refining the coarse prediction from base predictor.</p>
                 </figcaption>
             </figure>
             <figure class="vtg-visualization-card">
-                <img src="assets/figures/vtg_visualization2.png" alt="Temporal video grounding visualization example 2">
+                <img src="assets/figures/vtg_visualization2.png" width="2080" height="925" alt="Temporal video grounding visualization example 2" loading="lazy" decoding="async">
                 <figcaption class="vla-video-caption">
                     <h3>Localize the video moment according to the query 'person take a drink from their water bottle'. </h3>
                     <p>DRIFT predicts a more accurate action boundary by iteratively refining the coarse prediction from base predictor.</p>
                 </figcaption>
             </figure>
             <figure class="vtg-visualization-card">
-                <img src="assets/figures/vtg_visualization3.png" alt="Temporal video grounding visualization example 3">
+                <img src="assets/figures/vtg_visualization3.png" width="2076" height="774" alt="Temporal video grounding visualization example 3" loading="lazy" decoding="async">
                 <figcaption class="vla-video-caption">
                     <h3>Localize the video moment according to the query 'person walking around drinking from glass'. </h3>
                     <p>DRIFT predicts a more accurate action boundary by iteratively refining the coarse prediction from base predictor.</p>
                 </figcaption>
             </figure>
             <figure class="vtg-visualization-card">
-                <img src="assets/figures/vtg_visualization4.png" alt="Temporal video grounding visualization example 4">
+                <img src="assets/figures/vtg_visualization4.png" width="2067" height="857" alt="Temporal video grounding visualization example 4" loading="lazy" decoding="async">
                 <figcaption class="vla-video-caption">
                     <h3>Localize the video moment according to the query 'a person sits on a bed'.</h3>
-                    <p>The shared error pattern caused by ambigurity in the text query.</p>
+                    <p>A shared error pattern caused by ambiguity in the text query.</p>
                 </figcaption>
             </figure>
         </div>
     </div>
 
-    <div class="container blog main">
-        <h1>Resources</h1>
-        <p class="text">
-            <!-- The release links are exposed on the main page now so the project can be updated by replacing the placeholder URLs. -->
-        </p>
-
+    <div class="container blog large" id="resources">
+        <h2>Resources</h2>
         <div class="resource-grid">
             <div class="resource-card">
                 <h3><i class="fa-regular fa-file-pdf"></i> Paper</h3>
@@ -1013,8 +1195,8 @@
         </div>
     </div>
 
-    <div class="container blog main">
-        <h1>What To Add Next</h1>
+    <div class="container blog main" id="next">
+        <h2>What To Add Next</h2>
         <div class="timeline">
             <div class="timeline-item">
                 <h3>Training Code</h3>
@@ -1031,8 +1213,8 @@
         </div>
     </div>
 
-    <div class="container blog main">
-        <h1>Citation</h1>
+    <div class="container blog main" id="citation">
+        <h2>Citation</h2>
 <pre><code class="plaintext">@article{drift2026,
   title={DRIFT: A Residual Flow Adapter for Decoding Continuous Outputs in Vision-Language Models},
   author={Liu, Zhuoming and Lin, Jinhong and Cheng, Kwan Man and Zhang, Lin and Bagchi, Shayok and Li, Yin},
@@ -1042,6 +1224,8 @@
   year={2026}
 }</code></pre>
     </div>
+
+    </main>
 
     <footer>
         <div class="container">
