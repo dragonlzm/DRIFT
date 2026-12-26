@@ -7,8 +7,8 @@
 <p align="center">
   <a href="https://arxiv.org/abs/2606.05758"><img src="https://img.shields.io/badge/arXiv-2606.05758-red"></a>
   <a href="https://dragonlzm.github.io/DRIFT/"><img src="https://img.shields.io/badge/Project-Page-brightgreen"></a>
-  <a href="#"><img src="https://img.shields.io/badge/Code-Coming%20Soon-blue"></a>
-  <a href="#"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Coming%20Soon-purple"></a>
+  <img src="https://img.shields.io/badge/Code-Coming%20Soon-blue" alt="Code coming soon">
+  <a href="https://dragonlzm.github.io/DRIFT/#video"><img src="https://img.shields.io/badge/Overview-2%3A48-teal" alt="Watch the 2:48 overview"></a>
 </p>
 
 <p align="center">
@@ -32,7 +32,9 @@ DRIFT combines a base predictor, which provides a coarse estimate of the target 
 
 ## Project Page
 
-The project page is provided in [Here](https://dragonlzm.github.io/DRIFT/). It includes the introduction of the method with quantitative and qualitative results. 
+[Watch the 2:48 overview](https://dragonlzm.github.io/DRIFT/#video) · [Method](https://dragonlzm.github.io/DRIFT/#method) · [Benchmarks](https://dragonlzm.github.io/DRIFT/#performance) · [Examples](https://dragonlzm.github.io/DRIFT/#qualitative)
+
+The [overview video](https://huggingface.co/datasets/zhuomingliu/DRIFT-media) is hosted on Hugging Face. Training code and checkpoints are forthcoming.
 
 ## Citation
 
